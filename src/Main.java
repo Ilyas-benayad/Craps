@@ -35,12 +35,13 @@ void main() {
         System.out.println();
     }
 
-    int nombreJetons = 10;
+    int nombreJetons = 10; //mes jetons ne sont pas dispo quand je met le do while en commentaire
     int mise;
     int D1;
     int D2;
     int totalLancer1;
     int totalLancer2 = 0;
+
     System.out.println("===============================");
     System.out.println("Bienvenue dans le jeux de craps");
     System.out.println("===============================");
@@ -51,22 +52,24 @@ void main() {
         mise = s.nextInt();
         if (mise==0)
             System.out.println("A Bientot"); //cette sortie du jeux fonctionne
-        else {
-            nombreJetons -= mise;
+        else if (mise<0) {
+            System.out.println("vous essayer de rouler le casino");
+        } else {
+            nombreJetons = nombreJetons-mise;
             D1 = generateur.nextInt(7);
             D2 = generateur.nextInt(7);
             totalLancer1 = D1 + D2;
             System.out.println("vous avez lancé " + D1 + " et " + D2 + " la somme est " + totalLancer1);
             if (totalLancer1 == 7 || totalLancer1 == 11) {
                 mise *= 2;
-                nombreJetons = mise;
+                nombreJetons += mise;
                 System.out.println("gagné");
             } else if (totalLancer1 == 2 || totalLancer1 == 3 || totalLancer1 == 12) {
                 System.out.println("Perdu");
             }
             else{
                 System.out.println("votre but est "+totalLancer1);
-                while (totalLancer2 != 7 || totalLancer1!=totalLancer2) { //visiblement j'ai une boucle infinie
+                while (totalLancer2 != 7) { //la condition semble bonne
                     D1 = generateur.nextInt(7);
                     D2 = generateur.nextInt(7);
                     totalLancer2 = D1 + D2;
@@ -81,7 +84,62 @@ void main() {
                 }
             }
         }
-       /*  do {
+
+
+   do {
+       System.out.println("Vous avez "+nombreJetons+" jetons");
+       System.out.print("combien de jetons voulez vous miser (0 pour arreter):");
+       mise = s.nextInt();
+       nombreJetons -= mise;
+       if (mise==0) {
+           System.out.println("Au revoir");
+       }
+       else if (mise<0) {
+           System.out.println("vous essayer de rouler le casino");
+       }
+           else {
+               nombreJetons = nombreJetons-mise;
+               D1 = generateur.nextInt(7);
+               D2 = generateur.nextInt(7);
+               totalLancer1 = D1 + D2;
+               System.out.println("vous avez lancé " + D1 + " et " + D2 + " la somme est " + totalLancer1);
+               if (totalLancer1 == 7 || totalLancer1 == 11) {
+                   mise *= 2;
+                   nombreJetons += mise;
+                   System.out.println("gagné");
+               } else if (totalLancer1 == 2 || totalLancer1 == 3 || totalLancer1 == 12) {
+                   System.out.println("Perdu");
+               }
+               else{
+                   System.out.println("votre but est "+totalLancer1);
+                   while (totalLancer2 != 7) { //la condition semble bonne
+                       D1 = generateur.nextInt(7);
+                       D2 = generateur.nextInt(7);
+                       totalLancer2 = D1 + D2;
+                       System.out.println("vous avez lancé " + D1 + " et " + D2 + " la somme est " + totalLancer2);
+                       if (totalLancer2==7)
+                           System.out.println("perdu!");
+                       if (totalLancer1==totalLancer2){
+                           System.out.println("gagné");
+                           mise*=2;
+                           nombreJetons=mise;
+                       }
+                   }
+               }
+           }
+   }
+
+   while(mise!=0 || nombreJetons<0);
+
+
+
+
+
+
+
+    /*je pense qu'il faut utiliser cette méthode pour continuer le jeu
+    la boucle do while n'est pas encore bonne le nombre de jetons atteint les négatifs */
+         /*do {
             System.out.println("Vous avez "+nombreJetons+" jetons");
             System.out.print("combien de jetons voulez vous miser (0 pour arreter):");
             mise = s.nextInt();
@@ -94,7 +152,7 @@ void main() {
             }
 
         }
-        while (mise!=0 || nombreJetons>0);*/
+        while (mise!=0 || nombreJetons<0);*/
 
     }
 
