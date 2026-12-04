@@ -25,7 +25,7 @@ Il affiche 10 nombres pseudo-aléatoires de 1 à 6 */
 //0 fin du jeu ou plus de jetons
 //mise de jetons avant chaque lancé de dé
 //victoire=double la mise
-
+// il va falloir mieux expliquer les règles
 
 void main() {
     Scanner s = new Scanner(System.in);
@@ -34,11 +34,13 @@ void main() {
         System.out.print(generateur.nextInt(6) + 1 + " ");
         System.out.println();
     }
+
     int nombreJetons = 10;
     int mise;
     int D1;
     int D2;
-    int totalD;
+    int totalLancer1;
+    int totalLancer2 = 0;
     System.out.println("===============================");
     System.out.println("Bienvenue dans le jeux de craps");
     System.out.println("===============================");
@@ -48,26 +50,52 @@ void main() {
         System.out.print("combien voulez vous miser (0 pour arreter) : ");
         mise = s.nextInt();
         if (mise==0)
-            System.out.println("A Bientot");
+            System.out.println("A Bientot"); //cette sortie du jeux fonctionne
         else {
             nombreJetons -= mise;
             D1 = generateur.nextInt(7);
             D2 = generateur.nextInt(7);
-            totalD = D1 + D2;
-            System.out.println("vous avez lancé " + D1 + " et " + D2 + " la somme est " + totalD);
-            if (totalD == 7 || totalD == 11) {
+            totalLancer1 = D1 + D2;
+            System.out.println("vous avez lancé " + D1 + " et " + D2 + " la somme est " + totalLancer1);
+            if (totalLancer1 == 7 || totalLancer1 == 11) {
                 mise *= 2;
                 nombreJetons = mise;
                 System.out.println("gagné");
-            }
-            else
+            } else if (totalLancer1 == 2 || totalLancer1 == 3 || totalLancer1 == 12) {
                 System.out.println("Perdu");
+            }
+            else{
+                System.out.println("votre but est "+totalLancer1);
+                while (totalLancer2 != 7 || totalLancer1!=totalLancer2) { //visiblement j'ai une boucle infinie
+                    D1 = generateur.nextInt(7);
+                    D2 = generateur.nextInt(7);
+                    totalLancer2 = D1 + D2;
+                    System.out.println("vous avez lancé " + D1 + " et " + D2 + " la somme est " + totalLancer2);
+                    if (totalLancer2==7)
+                        System.out.println("perdu!");
+                    if (totalLancer1==totalLancer2){
+                        System.out.println("gagné");
+                        mise*=2;
+                        nombreJetons=mise;
+                    }
+                }
+            }
         }
-        while (mise!=0 || nombreJetons>0){
+       /*  do {
             System.out.println("Vous avez "+nombreJetons+" jetons");
             System.out.print("combien de jetons voulez vous miser (0 pour arreter):");
             mise = s.nextInt();
+            nombreJetons -= mise;
+            if(mise>0){
+                D1 = generateur.nextInt(7);
+                D2 = generateur.nextInt(7);
+                totalLancer1 = D1 + D2;
+                System.out.println("vous avez lancé " + D1 + " et " + D2 + " la somme est " + totalLancer1);
+            }
+
         }
+        while (mise!=0 || nombreJetons>0);*/
+
     }
 
 
